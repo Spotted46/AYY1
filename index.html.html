@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AYY: clothing and styling</title>
+<meta name="claude:search" content="A one-page clothing and styling website for AYY. Visitors dress a drawn figure by choosing colours, trouser fit, shirt pattern, shoes, cap and watches, browse products by category and fill in a styling request. It works as a fashion boutique or apparel shop template.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf2;--card:#fff;--ink:#182033;--indigo:#2b3f8c;--on:#fff;--mad:#a8324a;--line:#bcc6d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121827;--card:#1c2437;--ink:#e8ecf5;--indigo:#9db0ff;--on:#121827;--mad:#ff8ca0;--line:#39445f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121827;--card:#1c2437;--ink:#e8ecf5;--indigo:#9db0ff;--on:#121827;--mad:#ff8ca0;--line:#39445f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05}
+h1{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:24px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px 0}
+nav a{text-decoration:none;margin-left:18px}
+.logo{font-weight:800;font-size:1.6rem;letter-spacing:.06em;background:var(--indigo);color:var(--on);padding:8px 16px;border-radius:10px}
+section{padding:56px 0}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.hero{align-items:center;padding-top:24px}
+.hero p{max-width:44ch;margin:20px 0;font-size:1.1rem}
+button{font:600 .95rem "Instrument Sans",sans-serif;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 18px;border-radius:99px}
+.btn,button[aria-pressed="true"]{background:var(--indigo);color:var(--on);border-color:var(--indigo)}
+.btn{display:inline-block;text-decoration:none;padding:12px 24px;border-radius:99px;font-weight:600}
+:focus-visible{outline:3px solid var(--mad);outline-offset:2px}
+.styler{background:var(--card);border-radius:200px 200px 16px 16px;padding:28px 20px 20px;text-align:center}
+.styler svg{width:100%;max-width:240px;height:460px}
+.sw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.sw span{width:100%;font-weight:600}
+.sw button{width:32px;height:32px;padding:0;border-radius:50%}
+.sw button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.acc{justify-content:center;margin:12px 0 0}
+.item{background:var(--card);border-radius:16px;overflow:hidden}
+.item[hidden]{display:none}
+.fab{height:200px;background-color:var(--c);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 7px)}
+.item div:last-child{padding:16px}
+.price{color:var(--mad);font-weight:600}
+.serv{border-top:3px solid var(--indigo);padding-top:14px}
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:4px;font-weight:600}
+input,select,textarea{font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:28px 0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="logo">AYY</span><div><a href="#shop">Collection</a><a href="#styling">Styling</a><a href="#book">Book</a></div></nav>
+
+<section class="grid hero">
+ <div>
+  <h1>Clothes that work with each other.</h1>
+  <p>Everyday garments in natural fabrics, plus a stylist who helps you wear them. Try a few colour pairings on our figure, then shop the pieces.</p>
+  <a class="btn" href="#shop">Shop the collection</a>
+ </div>
+ <div class="styler">
+  <svg viewBox="0 0 200 440" role="img" aria-label="Illustrated man wearing the chosen outfit">
+   <ellipse cx="100" cy="428" rx="62" ry="7" fill="#000" opacity=".12"/>
+   <g id="bottom" fill="#202a44"><path id="legs" stroke="#000" stroke-opacity=".25" d="M71 196Q100 201 129 196Q148 250 146 320Q146 372 133 408L104 408Q101 330 100 240Q99 330 96 408L67 408Q54 372 54 320Q52 250 71 196Z"/></g>
+   <path d="M100 204v31M82 222q-3 80 2 180M118 222q3 80-2 180M74 312q10 7 21 1M105 313q11 6 21-1" fill="none" stroke="#fff" stroke-opacity=".18"/>
+   <g id="shoes" fill="#a8324a"><path id="feet" d="M76 403h19v12q1 10-9 10H66q-7-2-3-9q4-6 13-7zM105 403h19v6q10 1 13 7q4 7-3 9h-20q-10 0-9-10z"/></g>
+   <path id="laces" d="M80 408l9 3M79 412l9 3M111 411l9-3M112 415l9-3" fill="none" stroke="#fff" stroke-width="1.5"/>
+   <path d="M64 422h31M105 422h31" stroke="#d8cfc2" stroke-width="2"/>
+   <path d="M89 52h22v20q4 5 12 8l-23 16-23-16q8-3 12-8z" fill="#b87f5e"/>
+   <path d="M89 56q11 11 22 0v9q-11 8-22 0z" fill="#000" opacity=".16"/>
+   <defs><pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M2 0v9" stroke="#fff" stroke-width="2" opacity=".75"/><path d="M4 0v9" stroke="#000" opacity=".25"/></pattern><pattern id="checks" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M3 0v12M0 3h12" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M8 0v12M0 8h12" stroke="#000" opacity=".25"/></pattern></defs>
+   <g id="top" fill="#8fbfe0"><g id="shirtshape"><path d="M88 72L68 80Q56 83 53 100L48 145L43 214L59 217L66 160L73 110Z"/><path d="M112 72L132 80Q144 83 147 100L152 145L157 214L141 217L134 160L127 110Z"/><path d="M87 72L68 80Q60 95 65 120Q72 155 70 201Q100 207 130 201Q128 155 135 120Q140 95 132 80L113 72Q100 90 87 72Z"/></g></g>
+   <use id="pattern" href="#shirtshape" fill="url(#stripes)"/>
+   <path d="M73 110l-4-22M127 110l4-22M45 205l15 3M155 205l-15 3" fill="none" stroke="#000" stroke-opacity=".3"/>
+   <path d="M87 72l13 17 13-17M100 89v114" fill="none" stroke="#8a93a6"/>
+   <path d="M70 195q30 6 60 0v7q-30 6-60 0z" fill="#2a1f1a"/>
+   <path d="M46 212q-4 14 0 24q3 8 8 7l2-9 3 5q4-2 2-12l-2-15zM154 212q4 14 0 24q-3 8-8 7l-2-9-3 5q-4-2-2-12l2-15z" fill="#b87f5e"/>
+      <path d="M80 34q-6-2-5 6t7 8M120 34q6-2 5 6t-7 8" fill="#b87f5e"/>
+   <path d="M80 30Q80 10 100 10T120 30Q121 48 112 58Q100 68 88 58Q79 48 80 30Z" fill="#c08a68"/>
+   <path d="M79 36Q72 6 100 5Q126 3 122 36L117 25Q108 18 92 22L84 25Z" fill="#231a17"/>
+   <path d="M87 33q5-3 9 0M104 33q4-3 9 0" fill="none" stroke="#231a17" stroke-width="1.8"/>
+   <path d="M89 38q3-2 6 0q-3 2-6 0M105 38q3-2 6 0q-3 2-6 0" fill="#231a17"/>
+   <path d="M100 37l-3 11q3 2 6 0" fill="none" stroke="#8d5a40"/>
+   <path d="M93 55q7 3 14 0" fill="none" stroke="#86463c" stroke-width="2" stroke-linecap="round"/>
+   <g id="cap" fill="#202a44"><path d="M77 28Q76 2 100 2T123 28Q100 20 77 28Z"/><path d="M79 26Q100 17 121 26Q125 35 100 31Q75 35 79 26Z" stroke="#fff" stroke-opacity=".35"/></g>
+   <g id="watch"><path id="strap" d="M44 217l14 2" stroke="#39ff88" stroke-width="8"/><rect id="dial" x="44" y="211" width="14" height="14" rx="7" fill="#ff2fa0" stroke="#111" stroke-width="2"/><path d="M51 214v4h3.5" fill="none" stroke="#111" stroke-width="1.5"/></g>
+   <g id="bracelet"><path d="M142 219l14-2" stroke="#d4a62a" stroke-width="4" stroke-linecap="round"/></g>
+  </svg>
+  <div class="filters acc" id="fits" aria-label="Trouser fit"></div>
+  <div class="filters acc" id="pats" aria-label="Shirt pattern"></div>
+  <div class="filters acc" id="watches" aria-label="Watch style"></div>
+  <div class="filters acc" id="styles" aria-label="Shoe style"></div>
+  <div class="filters acc" id="acc" aria-label="Accessories"></div>
+  <div id="swatches"></div>
+ </div>
+</section>
+
+<section id="shop">
+ <h2>The collection</h2>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="items"></div>
+</section>
+
+<section id="styling">
+ <h2>Styling services</h2>
+ <div class="grid">
+  <div class="serv"><h3>Wardrobe edit</h3><p>We sort what you own, find the gaps and build outfits from the pieces you already have.</p></div>
+  <div class="serv"><h3>Occasion styling</h3><p>A complete look for a wedding, interview or celebration, fitted to you.</p></div>
+  <div class="serv"><h3>Made to measure</h3><p>Pick a fabric and a cut. Our tailors make the garment to your measurements.</p></div>
+ </div>
+</section>
+
+<section id="book">
+ <h2>Book a styling session</h2>
+ <form id="form">
+  <label>Name<input required name="n" autocomplete="name"></label>
+  <label>Email<input required type="email" name="e" autocomplete="email"></label>
+  <label>Service<select><option>Wardrobe edit</option><option>Occasion styling</option><option>Made to measure</option></select></label>
+  <label>What are you dressing for?<textarea rows="3"></textarea></label>
+  <button class="btn">Request session</button>
+  <p id="done" role="status"></p>
+ </form>
+</section>
+
+<footer>© 2026 AYY. Sample products and prices.</footer>
+</div>
+<script>
+const colours={Ivory:"#f4f1e8",Indigo:"#2b3f8c",Madder:"#a8324a",Turmeric:"#d99a1e",Leaf:"#4f7358",Navy:"#202a44",Black:"#141414",Charcoal:"#4a4d55",Sand:"#cdb48b",Rust:"#a94f24",Blush:"#e8a9b0",Lavender:"#9a8ac4",Sky:"#8fbfe0",Teal:"#0f7c80",Olive:"#77742f",Maroon:"#6b1f2e",Brown:"#3b2a22"};
+const parts=[["top","Shirt","Sky"],["bottom","Trousers","Navy"],["shoes","Shoes","Madder"],["cap","Cap","Navy"]];
+const pats=document.getElementById("pats");
+[["Stripes","url(#stripes)"],["Checks","url(#checks)"],["Plain","none"]].forEach(([name,fill],i)=>{
+ const b=document.createElement("button");b.textContent=name;b.setAttribute("aria-pressed",i===0);
+ b.onclick=()=>{document.getElementById("pattern").setAttribute("fill",fill);pats.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+ pats.append(b);
+});
+const fits=document.getElementById("fits");
+[["Baggy trousers","M71 196Q100 201 129 196Q148 250 146 320Q146 372 133 408L104 408Q101 330 100 240Q99 330 96 408L67 408Q54 372 54 320Q52 250 71 196Z"],["Straight trousers","M71 196Q100 201 129 196Q137 220 134 252Q132 290 128 318Q128 365 123 408L106 408Q105 360 103 318Q103 270 100 235Q97 270 97 318Q95 360 94 408L77 408Q72 365 72 318Q68 290 66 252Q63 220 71 196Z"]].forEach(([name,d],i)=>{
+ const b=document.createElement("button");b.textContent=name;b.setAttribute("aria-pressed",i===0);
+ b.onclick=()=>{document.getElementById("legs").setAttribute("d",d);fits.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+ fits.append(b);
+});
+const watches=[["Neon pop watch","#39ff88","#ff2fa0",7],["Candy watch","#ff5c8a","#ffcf33",7],["Retro square watch","#ff7a1a","#8fe9ff",2]];
+const wrow=document.getElementById("watches");
+watches.forEach(([name,strap,face,rx],i)=>{
+ const b=document.createElement("button");b.textContent=name;b.setAttribute("aria-pressed",i===0);
+ b.onclick=()=>{document.getElementById("strap").setAttribute("stroke",strap);const d=document.getElementById("dial");d.setAttribute("fill",face);d.setAttribute("rx",rx);wrow.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+ wrow.append(b);
+});
+const watchPic=([name,strap,face,rx])=>`<svg viewBox="0 0 100 100" width="100%" height="200" role="img" aria-label="${name}"><rect x="38" y="4" width="24" height="92" rx="10" fill="${strap}"/><rect x="24" y="24" width="52" height="52" rx="${rx*26/7}" fill="${face}" stroke="#111" stroke-width="5"/><path d="M50 34v16h13" fill="none" stroke="#111" stroke-width="4"/></svg>`;
+const styles=document.getElementById("styles");
+[["Sneakers","M76 403h19v12q1 10-9 10H66q-7-2-3-9q4-6 13-7zM105 403h19v6q10 1 13 7q4 7-3 9h-20q-10 0-9-10z",true],["Boots","M75 380h21v35q1 10-9 10H67q-7-2-3-9q3-5 11-7zM104 380h21v29q8 2 11 7q4 7-3 9h-20q-10 0-9-10z",true],["Loafers","M77 406h17l1 11q1 8-9 8H67q-6-1-3-7q3-5 13-7zM106 406h17v5q10 2 13 7q3 6-3 7h-19q-10 0-9-8z",false]].forEach(([name,d,laced],i)=>{
+ const b=document.createElement("button");b.textContent=name;b.setAttribute("aria-pressed",i===0);
+ b.onclick=()=>{document.getElementById("feet").setAttribute("d",d);document.getElementById("laces").style.display=laced?"":"none";styles.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+ styles.append(b);
+});
+const acc=document.getElementById("acc");
+[["cap","Cap"],["watch","Watch"],["bracelet","Cuff bracelet"]].forEach(([id,name])=>{
+ const b=document.createElement("button");b.textContent=name;b.setAttribute("aria-pressed","true");
+ b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);document.getElementById(id).style.display=on?"":"none"};
+ acc.append(b);
+});
+const sw=document.getElementById("swatches");
+parts.forEach(([id,name,start])=>{
+ const row=document.createElement("div");row.className="sw";row.innerHTML="<span>"+name+"</span>";
+ for(const c in colours){
+  const b=document.createElement("button");
+  b.style.background=colours[c];b.title=c;b.setAttribute("aria-label",name+" in "+c);b.setAttribute("aria-pressed",c===start);
+  b.onclick=()=>{document.getElementById(id).setAttribute("fill",colours[c]);row.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+  row.append(b);
+ }
+ sw.append(row);
+});
+const products=[["Handloom cotton shirt","Shirts","₹1,890","Indigo"],["Linen camp shirt","Shirts","₹2,250","Leaf"],["Pleated trousers","Trousers","₹2,490","Navy"],["Baggy cotton trousers","Trousers","₹2,290","Olive"],["Drawstring linen pants","Trousers","₹1,990","Turmeric"],["Block-dyed kurta","Dresses and kurtas","₹2,150","Madder"],["Wrap dress","Dresses and kurtas","₹3,200","Indigo"],["Neon pop watch","Watches","₹1,490","Green and pink"],["Candy watch","Watches","₹1,290","Pink and yellow"],["Retro square watch","Watches","₹1,790","Orange and blue"]];
+const list=document.getElementById("items");
+products.forEach(([n,cat,p,c])=>{
+ list.insertAdjacentHTML("beforeend",`<article class="item" data-c="${cat}">${cat==="Watches"?watchPic(watches.find(w=>w[0]===n)):`<div class="fab" style="--c:${colours[c]}"></div>`}<div><h3>${n}</h3><p>${c} <span class="price">${p}</span></p></div></article>`);
+});
+const f=document.getElementById("filters");
+["All",...new Set(products.map(p=>p[1]))].forEach((cat,i)=>{
+ const b=document.createElement("button");b.textContent=cat;b.setAttribute("aria-pressed",i===0);
+ b.onclick=()=>{f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));list.querySelectorAll(".item").forEach(e=>e.hidden=cat!=="All"&&e.dataset.c!==cat)};
+ f.append(b);
+});
+document.getElementById("form").onsubmit=e=>{
+ e.preventDefault();
+ document.getElementById("done").textContent="This is a demo form, so nothing was sent. Connect it to a form service to receive requests.";
+};
+</script>
+</body>
+</html>
